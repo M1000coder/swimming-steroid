@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swimming Steroid — 12 calculators</title><style>body{font-family:system-ui;margin:0;background:#0b1220;color:#e8eef7}main{max-width:1100px;margin:auto;padding:32px 20px}h1{font-size:42px;margin:0}.sub{color:#a9b8cc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}.card{background:#141e30;border:1px solid #263650;border-radius:16px;padding:18px}label{display:block;font-size:13px;color:#a9b8cc;margin-top:10px}input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #334a6b;background:#0b1220;color:#fff}.out{font-size:24px;font-weight:700;margin-top:14px;color:#7dd3fc}footer{color:#7c8da6;margin-top:28px}</style></head><body><main><h1>🏊 Swimming Steroid</h1><p class="sub">Swim more, guess less: pace, distance and training load in plain numbers. Twelve local-first calculators — no account, no tracking, everything runs in your browser.</p><div class="grid" id="grid"></div><footer>Estimates only — listen to your body and your coach.</footer></main><script>
+const tools=[
+["Pace per 100 m","Time (min)","Distance (m)","min/100m",(a,b)=>a/b*100],
+["Session distance","Laps","Pool length (m)","m",(a,b)=>a*b],
+["Weekly distance","Distance per session (m)","Sessions per week","m/week",(a,b)=>a*b],
+["Stroke rate","Strokes","Minutes","strokes/min",(a,b)=>a/b],
+["Distance per stroke","Distance (m)","Strokes","m/stroke",(a,b)=>a/b],
+["Calories estimate","Minutes","Body weight (kg)","kcal",(a,b)=>a*b*0.13],
+["Interval total","Repeats","Distance per repeat (m)","m",(a,b)=>a*b],
+["Rest ratio","Swim time (s)","Rest time (s)","ratio",(a,b)=>a/b],
+["Open-water time","Distance (km)","Pace (min/km)","min",(a,b)=>a*b],
+["Training load","Minutes","Effort (1-10)","load",(a,b)=>a*b],
+["Pool cost per swim","Monthly pass ($)","Swims per month","$/swim",(a,b)=>a/b],
+["Goal progress","Distance done (m)","Goal distance (m)","%",(a,b)=>a/b*100]];
+const grid=document.getElementById('grid');
+tools.forEach(([name,la,lb,unit,fn])=>{const c=document.createElement('section');c.className='card';c.innerHTML=`<h2>${name}</h2><label>${la}<input type=number value=10></label><label>${lb}<input type=number value=4></label><div class=out></div>`;const [x,y]=c.querySelectorAll('input'),out=c.querySelector('.out');const calc=()=>{const v=fn(+x.value,+y.value);out.textContent=(isFinite(v)?v.toFixed(2):'—')+' '+unit};x.oninput=y.oninput=calc;calc();grid.append(c)});
+</script></body></html>
