@@ -1,19 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Steroid — 12 calculators</title><style>body{font-family:system-ui;margin:0;background:#0b1220;color:#e8eef7}main{max-width:1100px;margin:auto;padding:32px 20px}h1{font-size:42px;margin:0;text-transform:capitalize}.sub{color:#a9b8cc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}.card{background:#141e30;border:1px solid #263650;border-radius:16px;padding:18px}label{display:block;font-size:13px;color:#a9b8cc;margin-top:10px}input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #334a6b;background:#0b1220;color:#fff}.out{font-size:24px;font-weight:700;margin-top:14px;color:#7dd3fc}footer{color:#7c8da6;margin-top:28px}</style></head><body><main><h1 id="title">Steroid</h1><p class="sub">Twelve local-first calculators to plan sessions, track progress and keep costs honest. No account, no tracking — everything runs in your browser.</p><div class="grid" id="grid"></div><footer>Estimates only — adjust to your own practice, budget and goals.</footer></main><script>
-const hobby=(location.pathname.split('/').filter(Boolean).pop()||'hobby').replace(/-steroid$/,'').replace(/-/g,' ');
-document.getElementById('title').textContent=hobby+' Steroid';document.title=hobby+' Steroid — 12 calculators';
-const tools=[
-["Weekly practice time","Minutes per session","Sessions per week","min/week",(a,b)=>a*b],
-["Monthly practice time","Minutes per week","Weeks","min",(a,b)=>a*b],
-["Yearly sessions","Sessions per week","Weeks per year","sessions",(a,b)=>a*b],
-["Cost per session","Monthly cost ($)","Sessions per month","$/session",(a,b)=>a/b],
-["Gear cost per use","Gear price ($)","Expected uses","$/use",(a,b)=>a/b],
-["Goal progress","Done so far","Goal total","%",(a,b)=>a/b*100],
-["Sessions to goal","Remaining sessions","Sessions per week","weeks",(a,b)=>a/b],
-["Practice load","Minutes","Effort (1-10)","load",(a,b)=>a*b],
-["Budget used","Spent ($)","Budget ($)","%",(a,b)=>a/b*100],
-["Budget remaining","Budget ($)","Spent ($)","$",(a,b)=>a-b],
-["Average session","Total minutes","Sessions","min/session",(a,b)=>a/b],
-["Streak value","Days in streak","Minutes per day","min total",(a,b)=>a*b]];
-const grid=document.getElementById('grid');
-tools.forEach(([name,la,lb,unit,fn])=>{const c=document.createElement('section');c.className='card';c.innerHTML=`<h2>${name}</h2><label>${la}<input type=number value=10></label><label>${lb}<input type=number value=4></label><div class=out></div>`;const [x,y]=c.querySelectorAll('input'),out=c.querySelector('.out');const calc=()=>{const v=fn(+x.value,+y.value);out.textContent=(isFinite(v)?v.toFixed(2):'—')+' '+unit};x.oninput=y.oninput=calc;calc();grid.append(c)});
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swimming Steroid</title><meta name="description" content="Pace, laps and pool time without guesswork — 12 free local tools for swimmers and triathletes. No account, no upload.">
+<style>:root{--a:#0369a1;--b:#22d3ee}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#111827;color:#e5e7eb}
+header{background:linear-gradient(120deg,var(--a),var(--b));padding:30px 20px;color:#fff}h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.96;max-width:760px;line-height:1.45}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;gap:16px}.card{background:#1f2937;border:1px solid #374151;border-radius:16px;padding:18px}
+input,button{font:inherit;border-radius:10px;border:1px solid #4b5563;padding:10px 12px;background:#111827;color:#e5e7eb}
+button{background:var(--a);border:0;color:#fff;cursor:pointer;font-weight:600}button.ghost{background:#374151}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{display:grid;gap:5px;font-size:14px;color:#d1d5db}
+#result{font-size:clamp(30px,6vw,48px);font-weight:800;color:#fff}#unit{color:#9ca3af;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#374151}.tools button.on{background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}small{color:#9ca3af;line-height:1.5}:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+ul{list-style:none;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;align-items:center;background:#111827;border:1px solid #374151;border-radius:10px;padding:8px 12px}
+li span{flex:1}li small{display:block}</style></head><body>
+<header><h1>🏊 Swimming Steroid</h1><p>Pace, laps and pool time without guesswork — 12 free local calculators plus a Session log board for swimmers and triathletes. No account, no upload, works offline.</p></header>
+<main>
+<section class="card"><div class="row"><input id="q" type="search" placeholder="Search tools…" aria-label="Search tools" style="flex:1;min-width:180px">
+<button id="fav" class="ghost" type="button">☆ Favourite</button></div><div class="tools" id="tools" style="margin-top:12px"></div></section>
+<section class="card"><h2 id="tname"></h2><div class="grid" id="fields"></div>
+<p><span id="result">–</span> <span id="unit"></span></p>
+<div class="row"><button id="copy" type="button">Copy summary</button><button id="exp" class="ghost" type="button">Export JSON</button>
+<label class="ghost" style="padding:10px 12px;border-radius:10px;background:#374151;cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label></div>
+<p><small>Planning estimates only: conditions, bodies and gear vary — check local rules, weather and safety guidance, and stop if anything hurts or feels unsafe. Inputs stay in this browser.</small></p></section>
+<section class="card"><h2>Session log <small id="bcount"></small></h2>
+<div class="row"><input id="bname" placeholder="Name / item" style="flex:2;min-width:160px">
+<input id="bwhen" placeholder="When / note" style="flex:2;min-width:160px">
+<button id="badd" type="button">Add</button></div>
+<ul id="blist"></ul>
+<p><small>Saved only on this device (localStorage). Export JSON above includes this board — keep a backup.</small></p></section>
+</main>
+<script>
+const TOOLS=[{"name": "Pace per 100 m", "unit": "sec/100m", "fields": [{"label": "Distance (m)", "default": 1500.0}, {"label": "Time (minutes)", "default": 30.0}], "expr": "b*60/(a/100)"}, {"name": "Laps for distance", "unit": "laps", "fields": [{"label": "Distance (m)", "default": 2000.0}, {"label": "Pool length (m)", "default": 25.0}], "expr": "a/b"}, {"name": "Session distance", "unit": "m", "fields": [{"label": "Sets", "default": 8.0}, {"label": "Metres per set", "default": 200.0}], "expr": "a*b"}, {"name": "Calories estimate", "unit": "kcal", "fields": [{"label": "Minutes", "default": 45.0}, {"label": "Weight (kg)", "default": 70.0}], "expr": "a*b*0.13"}, {"name": "Stroke rate", "unit": "strokes/min", "fields": [{"label": "Strokes", "default": 45.0}, {"label": "Minutes", "default": 1.0}], "expr": "a/b"}, {"name": "Distance per stroke", "unit": "m", "fields": [{"label": "Pool length (m)", "default": 25.0}, {"label": "Strokes per length", "default": 18.0}], "expr": "a/b"}, {"name": "CSS pace estimate", "unit": "sec/100m", "fields": [{"label": "400m time (sec)", "default": 380.0}, {"label": "200m time (sec)", "default": 180.0}], "expr": "(a-b)/2"}, {"name": "Weekly volume", "unit": "m/week", "fields": [{"label": "Sessions", "default": 4.0}, {"label": "Metres per session", "default": 2500.0}], "expr": "a*b"}, {"name": "Open-water time", "unit": "min", "fields": [{"label": "Distance (m)", "default": 3000.0}, {"label": "Pace (sec/100m)", "default": 120.0}], "expr": "a/100*b/60"}, {"name": "Wetsuit buoyancy guide", "unit": "mm neoprene", "fields": [{"label": "Water temp (C)", "default": 18.0}, {"label": "Base thickness (mm)", "default": 3.0}], "expr": "b+(20-a)*0.2"}, {"name": "Pool cost per session", "unit": "\u20ac", "fields": [{"label": "Monthly pass (\u20ac)", "default": 40.0}, {"label": "Sessions per month", "default": 12.0}], "expr": "a/b"}, {"name": "Turns saved time", "unit": "sec", "fields": [{"label": "Turns", "default": 60.0}, {"label": "Seconds saved per turn", "default": 0.4}], "expr": "a*b"}];
+const $=id=>document.getElementById(id);let cur=0;
+let favs=JSON.parse(localStorage.getItem("swimming-steroid_favs")||"[]");
+let board=JSON.parse(localStorage.getItem("swimming-steroid_board")||"[]");
+function calc(t,v){const[a,b,c,d]=v;const log=Math.log,sqrt=Math.sqrt,pi=Math.PI;return eval(t.expr);}
+function renderTools(){const q=$("q").value.toLowerCase();$("tools").innerHTML="";TOOLS.forEach((t,i)=>{if(q&&!t.name.toLowerCase().includes(q))return;
+const btn=document.createElement("button");btn.type="button";btn.textContent=(favs.includes(i)?"★ ":"")+t.name;btn.className=i===cur?"on":"";
+btn.onclick=()=>{cur=i;render();};$("tools").appendChild(btn);});}
+function values(){return [...document.querySelectorAll("#fields input")].map(x=>parseFloat(x.value)||0);}
+function update(){const t=TOOLS[cur];let r;try{r=calc(t,values());}catch(e){r=NaN;}
+$("result").textContent=isFinite(r)?(Math.round(r*100)/100).toLocaleString("en-US"):"–";$("unit").textContent=t.unit;
+$("fav").textContent=favs.includes(cur)?"★ Favourited":"☆ Favourite";}
+function render(){const t=TOOLS[cur];$("tname").textContent=t.name;$("fields").innerHTML="";
+t.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const inp=document.createElement("input");
+inp.type="number";inp.step="any";inp.value=f.default;inp.oninput=update;l.appendChild(inp);$("fields").appendChild(l);});
+renderTools();update();}
+function renderBoard(){$("blist").innerHTML="";$("bcount").textContent="("+board.length+")";
+board.forEach((it,i)=>{const li=document.createElement("li");const s=document.createElement("span");
+s.textContent=it.name;const sm=document.createElement("small");sm.textContent=it.when||"";s.appendChild(sm);
+const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="✕";del.setAttribute("aria-label","Delete "+it.name);
+del.onclick=()=>{board.splice(i,1);saveBoard();};li.append(s,del);$("blist").appendChild(li);});}
+function saveBoard(){localStorage.setItem("swimming-steroid_board",JSON.stringify(board));renderBoard();}
+$("badd").onclick=()=>{const n=$("bname").value.trim();if(!n)return;board.push({name:n,when:$("bwhen").value.trim()});
+$("bname").value="";$("bwhen").value="";saveBoard();};
+$("q").oninput=renderTools;
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];localStorage.setItem("swimming-steroid_favs",JSON.stringify(favs));renderTools();update();};
+$("copy").onclick=()=>{const t=TOOLS[cur];const txt=t.name+": "+$("result").textContent+" "+t.unit+" ("+t.fields.map((f,i)=>f.label+"="+values()[i]).join(", ")+")";
+navigator.clipboard&&navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy summary",1500);};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({tool:TOOLS[cur].name,values:values(),favs,board},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="swimming-steroid.json";a.click();};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{try{const j=JSON.parse(s);
+if(Array.isArray(j.board)){board=j.board;saveBoard();}
+const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;render();[...document.querySelectorAll("#fields input")].forEach((x,k)=>x.value=j.values[k]??x.value);update();}}catch(_){}});};
+render();renderBoard();
 </script></body></html>

@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Pace per 100 m",
+  "unit": "sec/100m",
+  "fields": [
+   {
+    "label": "Distance (m)",
+    "default": 1500.0
+   },
+   {
+    "label": "Time (minutes)",
+    "default": 30.0
+   }
+  ],
+  "expr": "b*60/(a/100)"
+ },
+ {
+  "name": "Laps for distance",
+  "unit": "laps",
+  "fields": [
+   {
+    "label": "Distance (m)",
+    "default": 2000.0
+   },
+   {
+    "label": "Pool length (m)",
+    "default": 25.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Session distance",
+  "unit": "m",
+  "fields": [
+   {
+    "label": "Sets",
+    "default": 8.0
+   },
+   {
+    "label": "Metres per set",
+    "default": 200.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Calories estimate",
+  "unit": "kcal",
+  "fields": [
+   {
+    "label": "Minutes",
+    "default": 45.0
+   },
+   {
+    "label": "Weight (kg)",
+    "default": 70.0
+   }
+  ],
+  "expr": "a*b*0.13"
+ },
+ {
+  "name": "Stroke rate",
+  "unit": "strokes/min",
+  "fields": [
+   {
+    "label": "Strokes",
+    "default": 45.0
+   },
+   {
+    "label": "Minutes",
+    "default": 1.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Distance per stroke",
+  "unit": "m",
+  "fields": [
+   {
+    "label": "Pool length (m)",
+    "default": 25.0
+   },
+   {
+    "label": "Strokes per length",
+    "default": 18.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "CSS pace estimate",
+  "unit": "sec/100m",
+  "fields": [
+   {
+    "label": "400m time (sec)",
+    "default": 380.0
+   },
+   {
+    "label": "200m time (sec)",
+    "default": 180.0
+   }
+  ],
+  "expr": "(a-b)/2"
+ },
+ {
+  "name": "Weekly volume",
+  "unit": "m/week",
+  "fields": [
+   {
+    "label": "Sessions",
+    "default": 4.0
+   },
+   {
+    "label": "Metres per session",
+    "default": 2500.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Open-water time",
+  "unit": "min",
+  "fields": [
+   {
+    "label": "Distance (m)",
+    "default": 3000.0
+   },
+   {
+    "label": "Pace (sec/100m)",
+    "default": 120.0
+   }
+  ],
+  "expr": "a/100*b/60"
+ },
+ {
+  "name": "Wetsuit buoyancy guide",
+  "unit": "mm neoprene",
+  "fields": [
+   {
+    "label": "Water temp (C)",
+    "default": 18.0
+   },
+   {
+    "label": "Base thickness (mm)",
+    "default": 3.0
+   }
+  ],
+  "expr": "b+(20-a)*0.2"
+ },
+ {
+  "name": "Pool cost per session",
+  "unit": "\u20ac",
+  "fields": [
+   {
+    "label": "Monthly pass (\u20ac)",
+    "default": 40.0
+   },
+   {
+    "label": "Sessions per month",
+    "default": 12.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Turns saved time",
+  "unit": "sec",
+  "fields": [
+   {
+    "label": "Turns",
+    "default": 60.0
+   },
+   {
+    "label": "Seconds saved per turn",
+    "default": 0.4
+   }
+  ],
+  "expr": "a*b"
+ }
+]
